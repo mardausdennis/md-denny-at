@@ -1,38 +1,27 @@
 {
-  "name": "markdown-live-preview",
+  "name": "md-denny-at",
   "version": "1.0.0",
-  "description": "[Markdown Live Preview](https://markdownlivepreview.com/) is a tiny web tool to preview Markdown formatted text.",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
+  "description": "Browser-only Markdown editor and live preview",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "update:css-version": "node scripts/update-css-version.mjs",
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "preview": "vite preview",
-    "serve-dist": "http-server dist -p 5001 -c-1",
-    "build-and-serve": "npm run build && npm run serve-dist"
+    "preview": "vite preview --host 127.0.0.1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tanabe/markdown-live-preview.git"
+    "url": "git+https://github.com/mardausdennis/md-denny-at.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/tanabe/markdown-live-preview/issues"
-  },
-  "homepage": "https://github.com/tanabe/markdown-live-preview#readme",
+  "license": "MIT",
   "devDependencies": {
-    "http-server": "^14.1.1",
     "vite": "^6.4.5"
   },
   "dependencies": {
-    "dompurify": "^3.4.17",
-    "github-markdown-css": "^5.8.1",
-    "marked": "^15.0.7",
+    "dompurify": "3.5.1",
+    "marked": "18.4.1",
     "mermaid": "^12.2.0",
-    "monaco-editor": "^0.52.2",
-    "storehouse-js": "github:tanabe/Storehouse-js"
+    "monaco-editor": "0.58.0",
+    "shiki": "4.6.1"
   }
 }

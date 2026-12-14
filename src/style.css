@@ -1,0 +1,120 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: #1f1f1f;
+  color: #e4e4e4;
+  --line: #494949;
+  --focus: #d7b579;
+  --mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #181818;
+  border-bottom: 1px solid #2b2b2b;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.name {
+  color: #b2b2b2;
+  text-decoration: none;
+  font: 14px var(--mono);
+  padding: 0 16px 0 4px;
+}
+.name:hover { color: #e4e4e4; }
+header button, header label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+header button:hover, header label:hover { background: #353536; }
+header label { margin-left: auto; }
+header input { margin: 0; accent-color: #c19a55; }
+:focus-visible { outline: 1px solid var(--focus); outline-offset: -1px; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, var(--split, 50%)) 1px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+#editor, #preview { min-width: 0; min-height: 0; }
+#split-divider { background: #2b2b2b; position: relative; z-index: 1; cursor: col-resize; touch-action: none; }
+#split-divider::before { content: ""; position: absolute; inset: 0 -4px; }
+#split-divider:is(:hover, :focus-visible, :active)::before { background: #c19a55; inset-inline: -1px; }
+#preview {
+  padding: 24px 32px;
+  overflow: auto;
+  scrollbar-color: #616161 transparent;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 16px;
+}
+#preview ::selection { background: #264f78; color: white; }
+#output p { margin: 0 0 .75em; white-space: normal; }
+#output p:last-child { margin-bottom: 0; }
+#output :is(ul, ol) { padding-left: 1.4em; margin: .75em 0; }
+#output li + li { margin-top: .25em; }
+#output li:has(> input[type=checkbox]) { list-style: none; }
+#output input { accent-color: #c19a55; margin: 0 4px 0 -1.3em; }
+#output :is(h2,h3,h4) { font-weight: 600; }
+#output h2 { font-size: 20px; line-height: 28px; margin: 0 0 12px; letter-spacing: -.02em; }
+#output h3 { font-size: 18px; line-height: 26px; margin: 16px 0 10px; }
+#output h4 { font-size: 16px; line-height: 24px; margin: 16px 0 8px; }
+#output pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  font-family: var(--mono);
+  background: rgb(0 0 0 / 18%);
+  padding: 12px;
+  border-radius: 5px;
+  margin: .75em 0;
+}
+#output code { font: .86em var(--mono); line-height: inherit; }
+#output :not(pre) > code { background: rgb(0 0 0 / 16%); padding: 2px 4px; border-radius: 3px; }
+#output table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+#output :is(th,td) { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; overflow-wrap: anywhere; }
+#output th { color: #cdd5cf; font-weight: 600; background: rgb(0 0 0 / 10%); }
+#output blockquote { margin: .75em 0; padding-left: 12px; border-left: 1px solid currentColor; }
+#output hr { margin: 16px 0; border: 0; border-top: 1px solid var(--line); }
+#output a { color: #4daafc; text-decoration: none; text-underline-offset: 2px; }
+#output a:hover { text-decoration: underline; }
+#output svg { display: block; max-width: 100%; height: auto; margin: .75em auto; background: #1f1f1f; }
+#status:not(:empty) {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  left: auto;
+  z-index: 2;
+  max-width: 80vw;
+  padding: 8px 12px;
+  background: #252526;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+@media (width < 900px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40% minmax(0, 1fr); }
+  #split-divider { display: none; }
+  #preview { border-top: 1px solid #2b2b2b; }
+  header { gap: 0; padding: 0 4px; }
+  header button, header label { min-height: 44px; padding: 0 7px; }
+}
+@media (max-width: 520px) { .name { display: none; } }
+@media (max-width: 480px) { #preview { font-size: 15px; } }
