@@ -44,9 +44,23 @@ const editor = monaco.editor.create(document.querySelector('#editor'), {
     unicodeHighlight: { ambiguousCharacters: false, nonBasicASCII: false },
     copyWithSyntaxHighlighting: false, folding: false, stickyScroll: { enabled: false },
     dropIntoEditor: { enabled: false }, pasteAs: { enabled: false },
+    autoIndent: 'none', formatOnPaste: false, autoClosingBrackets: 'never', autoClosingQuotes: 'never',
     editContext: false, renderWhitespace: 'selection', tabFocusMode: true
 });
 initial = '';
+// Some input methods insert a whole document as a single text event. Avoid
+// replaying it character by character, including a storage write per character.
+editor.getDomNode().addEventListener('beforeinput', event => {
+    if (event.inputType !== 'insertText' || event.isComposing || !event.cancelable ||
+        !editor.hasTextFocus() || !event.data?.includes('\n')) return;
+    const edits = editor.getSelections().map(range => ({ range, text: event.data, forceMoveMarkers: true }));
+    editor.pushUndoStop();
+    if (editor.executeEdits('multiline-input', edits)) {
+        event.preventDefault();
+        editor.pushUndoStop();
+        editor.revealPositionInCenterIfOutsideViewport(editor.getPosition());
+    }
+}, true);
 let revision = 0;
 let pendingFrame;
 function update() {
