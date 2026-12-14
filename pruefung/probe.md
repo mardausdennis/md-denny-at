@@ -10,7 +10,7 @@ const gleis = 4;
 ```
 
 | Ort | Abfahrt | Gleis |
-| --- | --- | ---: |
+| :--- | :---: | ---: |
 | Zürich | 09:15 | 4 |
 | München | 12:40 | 8 |
 
@@ -61,4 +61,65 @@ Get-Date -Format 'HH:mm'
 ```diff
 - Sommer
 + Herbst
+```
+
+**Beschriftungen und Kommentar**
+
+```mermaid
+flowchart LR
+  %% Umstieg in Linz
+  A["Zug<br>Nord"] --> B["Bus<br/>Süd"]
+  B --> C["Bahn & Bus"]
+```
+
+**Farbe und Linien**
+
+```mermaid
+flowchart LR
+  A[Start] --> B[Ziel]:::ziel
+  style A fill:#234567,stroke:#abc;
+  classDef ziel fill:#335544,color:#eeeeee
+  linkStyle 0 stroke:#bbccdd,stroke-width:3px
+```
+
+**Lokaler Verweis**
+
+```mermaid
+classDiagram
+  class Quelle:::lokal
+  Quelle --> Senke
+  classDef lokal fill:url(#farbe)
+```
+
+**Verbindung**
+
+```mermaid
+sequenceDiagram
+  Gast->>Schalter: Fahrkarte
+  Schalter-->>Gast: Buchung
+```
+
+**Wagenklasse**
+
+```mermaid
+classDiagram
+  class Wagen:::markiert {
+    +int plaetze
+  }
+  class Zug {
+    +int nummer
+  }
+  Zug --> Wagen
+  classDef markiert fill:#224466,color:#eeeeee
+```
+
+**Reisezeiten**
+
+```mermaid
+gantt
+  title Reiseplan
+  dateFormat YYYY-MM-DD
+  section Strecke
+  Hinfahrt :hin, 2026-03-01, 1d
+  Heimfahrt :nach, after hin, 2d
 ```

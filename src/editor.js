@@ -37,7 +37,7 @@ try {
 const editor = monaco.editor.create(document.querySelector('#editor'), {
     value: initial, language: 'markdown', theme: 'dark-modern', ariaLabel: 'Markdown',
     placeholder: 'Markdown hier einfügen', fontSize: 14,
-    fontFamily: '"Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace',
+    fontFamily: 'Consolas, "Cascadia Code", "SFMono-Regular", Menlo, monospace',
     lineNumbers: 'on', minimap: { enabled: false }, wordWrap: 'on', automaticLayout: true,
     scrollBeyondLastLine: false, padding: { top: 12, bottom: 12 }, links: false,
     quickSuggestions: false, suggestOnTriggerCharacters: false, hover: { enabled: false },

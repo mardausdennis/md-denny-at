@@ -13,7 +13,13 @@
   </head>
   <body>
     <header>
-      <a class="name" href="/LICENSE.txt" title="MIT-Lizenz" target="_blank" rel="noopener noreferrer">md.denny.at</a>
+      <details class="licenses">
+        <summary aria-label="md.denny.at, Lizenzen"><span>md.denny.at</span></summary>
+        <nav aria-label="Lizenzen">
+          <a href="/LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT-Lizenz</a>
+          <a href="/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Drittsoftware</a>
+        </nav>
+      </details>
       <button type="button" id="open-button">Öffnen</button>
       <input type="file" id="open-file-input" accept=".md,.markdown,text/markdown,text/plain" hidden>
       <button type="button" id="copy-button">Kopieren</button>

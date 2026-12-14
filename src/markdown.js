@@ -15,6 +15,10 @@ function absoluteLink(value) {
 
 const purifier = DOMPurify(window);
 purifier.addHook('afterSanitizeAttributes', node => {
+    if (node.hasAttribute('align') && (!['TH', 'TD'].includes(node.nodeName) ||
+        !['left', 'center', 'right'].includes(node.getAttribute('align')))) {
+        node.removeAttribute('align');
+    }
     if (node.nodeName === 'A') {
         if (!absoluteLink(node.getAttribute('href') ?? '')) {
             node.removeAttribute('href');
@@ -44,6 +48,10 @@ export function renderMarkdown(text, output) {
     const blocks = [];
     const parser = new Marked({
         gfm: true, breaks: true, extensions: [windowsPath],
+        walkTokens(token) {
+            // Marked treats text inside inline HTML as already escaped.
+            if (token.type === 'text') token.escaped = false;
+        },
         renderer: {
             html({ raw }) { return escape(raw); },
             heading({ depth, tokens }) {
@@ -65,7 +73,7 @@ export function renderMarkdown(text, output) {
         const fragment = purifier.sanitize(parser.parse(text), {
             ALLOWED_TAGS: ['p', 'br', 'hr', 'strong', 'em', 'del', 'ul', 'ol', 'li', 'blockquote',
                 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'input', 'a', 'h2', 'h3', 'h4', 'pre', 'code'],
-            ALLOWED_ATTR: ['href', 'checked', 'disabled', 'type', 'start'],
+            ALLOWED_ATTR: ['href', 'checked', 'disabled', 'type', 'start', 'align'],
             ALLOW_DATA_ATTR: false, ALLOW_ARIA_ATTR: false, RETURN_DOM_FRAGMENT: true
         });
         output.replaceChildren(fragment);

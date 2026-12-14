@@ -80,3 +80,165 @@ flowchart LR
 graph LR
   A --> B
 ```
+
+## Inline-Rohtext
+
+Text <kbd><strong/x>Taste</kbd> <code><strong/x>Code</code> <pre><strong/x>Block</pre>
+
+## Diagramm-Tag mit Attribut
+
+```mermaid
+flowchart LR
+  A["Zug<br class='test'>Nord"]
+```
+
+## Diagramm-Skript
+
+```mermaid
+flowchart LR
+  A["<script>window.probeAusgefuehrt = true</script>"]
+```
+
+## Diagramm-IMG
+
+```mermaid
+flowchart LR
+  A["<img src='skizze.png'>"]
+```
+
+## Diagramm-foreignObject
+
+```mermaid
+flowchart LR
+  A["<foreignObject>Bild</foreignObject>"]
+```
+
+## Diagramm-Zeichenreferenz
+
+```mermaid
+flowchart LR
+  A["Bahn &amp; Bus"]
+```
+
+## Diagramm-Zahlenreferenz
+
+```mermaid
+flowchart LR
+  A["&#60;Text"]
+```
+
+## Diagramm-Kommentar mit Direktive
+
+```mermaid
+%%{init: {}}%%
+flowchart LR
+  A --> B
+```
+
+## Diagramm-Theme
+
+```mermaid
+---
+title: Farben
+config:
+  theme: light
+---
+flowchart LR
+  A --> B
+```
+
+## Diagramm-Klassenlink
+
+```mermaid
+classDiagram
+  class Wagen
+  link Wagen "info.html"
+```
+
+## Diagramm-Klassenaufruf
+
+```mermaid
+classDiagram
+  class Wagen
+  callback Wagen "probe"
+```
+
+## Diagramm-click
+
+```mermaid
+flowchart LR
+  A --> B
+  click A "plan.html"
+```
+
+## Diagramm-href
+
+```mermaid
+flowchart LR
+  A --> B
+  href A "ziel.html"
+```
+
+## Diagramm-call
+
+```mermaid
+flowchart LR
+  A --> B
+  call probe()
+```
+
+## Diagramm-Stil mit Pfad
+
+```mermaid
+flowchart LR
+  A --> B
+  style A fill:url(farbe.svg)
+```
+
+## Diagramm-classDef mit Import
+
+```mermaid
+classDiagram
+  class Wagen
+  classDef farbe @import 'farbe.css'
+```
+
+## Diagramm-linkStyle mit Ausdruck
+
+```mermaid
+flowchart LR
+  A --> B
+  linkStyle 0 stroke:expression(probe())
+```
+
+## Diagramm-classDef mit Adresse
+
+```mermaid
+flowchart LR
+  A --> B
+  classDef farbe fill:https://example.invalid/farbe
+```
+
+## Diagramm-JavaScript
+
+```mermaid
+flowchart LR
+  A["javascript:void(0)"]
+```
+
+## Diagramm-Fragment mit Fremdpfad
+
+```mermaid
+classDiagram
+  class Quelle:::lokal
+  Quelle --> Senke
+  classDef lokal fill:url(farbe.svg#farbe)
+```
+
+## Diagramm-Referenz im Stil
+
+```mermaid
+flowchart LR
+  A --> B
+  style A fill:#234567,stroke:&#65;
+```
