@@ -1,0 +1,64 @@
+# Über den See
+
+„Grüße aus Österreich“, schrieb Mira am Ufer.
+Der nächste Zug hält in zwölf Minuten. [Fahrplan](https://example.invalid/plan)
+
+```ts
+const ziel: string = "Wien";
+// Zurück über Linz
+const gleis = 4;
+```
+
+| Ort | Abfahrt | Gleis |
+| --- | --- | ---: |
+| Zürich | 09:15 | 4 |
+| München | 12:40 | 8 |
+
+## Gepäck
+
+- Rucksack
+  - Schlüssel
+  - Regenjacke
+- [x] Fahrkarte
+- [ ] Getränk
+
+> Prüfe vor der Abfahrt das Gleis.
+
+### Notizen
+
+Unter C:\Proben\_reise\plan.md steht `a < b && b > c`.
+
+1. Einsteigen
+2. Platz suchen
+
+---
+
+#### Strecke
+
+```mermaid
+graph LR
+  A[Zürich] --> B[München]
+  B --> C[Wien]
+```
+
+##### Daten
+
+```python
+if 3 < 5:
+    print("Äpfel & Öl")
+```
+
+```powershell
+Get-Date -Format 'HH:mm'
+```
+
+```json
+{"ort": "München", "größe": 2}
+```
+
+###### Änderung
+
+```diff
+- Sommer
++ Herbst
+```
