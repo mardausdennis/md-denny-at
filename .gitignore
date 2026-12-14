@@ -69,3 +69,6 @@ node_modules/
 
 # Generated build output
 /dist/
+
+# Local Workers runtime state
+/.wrangler/
