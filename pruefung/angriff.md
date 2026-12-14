@@ -242,3 +242,147 @@ flowchart LR
   A --> B
   style A fill:#234567,stroke:&#65;
 ```
+
+## Diagramm-Farbe im Text
+
+```mermaid
+flowchart LR
+  A["fill:#060;b"]
+```
+
+## Diagramm-Referenz ohne Semikolon
+
+```mermaid
+flowchart LR
+  A["&lt"]
+```
+
+## Diagramm-Platzhalter
+
+```mermaid
+flowchart LR
+  A["ﬂ°°60¶ß"]
+```
+
+## Diagramm-Getrenntes Platzhalterende
+
+```mermaid
+flowchart LR
+  A["Text¶ß"]
+```
+
+## Diagramm-Direktes Und
+
+```mermaid
+flowchart LR
+  A["A&B"]
+```
+
+## Diagramm-Zweite Stilregel
+
+```mermaid
+classDiagram
+  class Wagen:::lokal
+  classDef lokal fill:#234567}a{fill:#fff
+```
+
+## Diagramm-Verschachtelte Stilregel
+
+```mermaid
+classDiagram
+  class Wagen:::x
+  classDef x fill:red,:root:has(&) header{display:none}
+```
+
+## Diagramm-Klammer in style
+
+```mermaid
+flowchart LR
+  A --> B
+  style A fill:red}
+```
+
+## Diagramm-Klammer in linkStyle
+
+```mermaid
+flowchart LR
+  A --> B
+  linkStyle 0 stroke:{red}
+```
+
+## Diagramm-class in flowchart
+
+```mermaid
+flowchart LR
+  A --> B
+  class A ziel
+```
+
+## Diagramm-click mit call
+
+```mermaid
+flowchart LR
+  A --> B
+  click A call f()
+```
+
+## Diagramm-click mit callback
+
+```mermaid
+flowchart LR
+  A --> B
+  click A callback
+```
+
+## Diagramm-Datenschema
+
+```mermaid
+flowchart LR
+  A["data:text/html,Probe"]
+```
+
+## Diagramm-Dateischema
+
+```mermaid
+flowchart LR
+  A["file:/probe.txt"]
+```
+
+## Diagramm-Datenfeld mit Schema
+
+```mermaid
+classDiagram
+  class Probe {
+    +data: data:text/plain,Probe
+  }
+```
+
+## Diagramm-Annotation mit Attribut
+
+```mermaid
+classDiagram
+  class Probe {
+    <<a href>>
+  }
+```
+
+## Diagramm-Annotation mit Ziffer
+
+```mermaid
+stateDiagram-v2
+  state Auswahl <<choice2>>
+```
+
+## Diagramm-Annotation in flowchart
+
+```mermaid
+flowchart LR
+  A["<<x>>"]
+```
+
+## Diagramm-Syntaxfehler
+
+```mermaid
+flowchart LR
+  A[Unvollständig
+```

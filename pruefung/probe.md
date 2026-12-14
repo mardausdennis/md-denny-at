@@ -97,6 +97,8 @@ classDiagram
 sequenceDiagram
   Gast->>Schalter: Fahrkarte
   Schalter-->>Gast: Buchung
+  Gast->>Schalter: API call
+  Schalter-->>Gast: callback erhalten
 ```
 
 **Wagenklasse**
@@ -105,8 +107,11 @@ sequenceDiagram
 classDiagram
   class Wagen:::markiert {
     +int plaetze
+    +data: Map
+    +file: String
   }
   class Zug {
+    <<interface>>
     +int nummer
   }
   Zug --> Wagen
@@ -122,4 +127,21 @@ gantt
   section Strecke
   Hinfahrt :hin, 2026-03-01, 1d
   Heimfahrt :nach, after hin, 2d
+```
+
+**Feldnamen**
+
+```mermaid
+flowchart LR
+  A["metadata: Datum"] --> B["profile: Gast"]
+```
+
+**Umsteigen**
+
+```mermaid
+stateDiagram-v2
+  state Entscheidung <<choice>>
+  Ankunft --> Entscheidung
+  Entscheidung --> Weiterfahrt: Anschluss
+  Entscheidung --> Warten: Verspätung
 ```

@@ -99,6 +99,11 @@ async function decorate(code, { lang, text }) {
         }
     } catch {
         // Never log a parser exception: its message can contain the document.
-        code.title = 'Darstellung nicht möglich. Der Quelltext bleibt sichtbar.';
+        if (!code.isConnected) return;
+        const note = document.createElement('p');
+        note.className = 'diagram-note';
+        note.dataset.stage = lang === 'mermaid' ? 'Mermaid' : 'Shiki';
+        note.textContent = 'Darstellung nicht möglich. Der Quelltext bleibt sichtbar.';
+        code.parentElement.after(note);
     }
 }
